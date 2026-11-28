@@ -1,7 +1,26 @@
 """Testes do parser com entradas INVÁLIDAS (erros sintáticos).
 
-Resultado esperado: analisar() lança ParserError, com a mensagem e a
-posição (linha, coluna) do token inesperado indicadas em cada teste.
+Resultado esperado: analisar() lança ParserError, no formato
+"Erro sintático na linha L, coluna C: <mensagem>" (posição do token inesperado):
+
+Laços mal formados
+  - for (i = 0; i < 10) { ... }     -> 1:19  esperado ';', encontrado ')'
+  - exemplos/programa_invalido.ml   -> 7:19  esperado ';', encontrado ')'
+  - for (; i < 3; i = i + 1) { }    -> 1:6   esperado identificador, encontrado ';'
+  - for i = 0; i < 3; i = i + 1 { } -> 1:5   esperado '(', encontrado identificador 'i'
+  - while (x > 0) x = x - 1;        -> 1:15  esperado '{', encontrado identificador 'x'
+  - while () { }                    -> 1:8   esperado número, 'true', 'false', identificador ou '(', encontrado ')'
+  - while (x > 0) { x = x - 1;      -> 1:27  esperado '}', encontrado fim do arquivo
+Expressões
+  - x = (1 + ;                      -> 1:10  esperado número, 'true', 'false', identificador ou '(', encontrado ';'
+  - x = a < b < c;                  -> 1:11  esperado ';', encontrado '<'
+  - print((1 + 2);                  -> 1:14  esperado ')', encontrado ';'
+  - x = -1;                         -> 1:5   esperado número, ..., encontrado '-'
+Comandos
+  - x = 1 ↵ print(x);               -> 2:1   esperado ';', encontrado 'print'
+  - a = b = 1;                      -> 1:7   esperado ';', encontrado '='
+  - else { }                        -> 1:1   esperado um comando (...), encontrado 'else'
+  - if x > 0 { }                    -> 1:4   esperado '(', encontrado identificador 'x'
 """
 
 from pathlib import Path

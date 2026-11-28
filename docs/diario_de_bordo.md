@@ -253,11 +253,41 @@ seções do relatório dos itens c e d, a fundamentação e a montagem do PDF co
 **Próximos passos:** enviar ao Alexandre o texto final das seções e e f para a montagem do PDF;
 revisar as seções c e d quando ficarem prontas (sou o revisor); gravar a demo sem cortes do vídeo.
 
-Atualização — 27/11/2026
-Responsável: Manuel
-Etapa: relatório (seção 2.1 Análise léxica) e revisões.
-O que foi feito: finalizei a seção 2.1 do relatório com o AFN de Thompson do NUM, a justificativa formal e dois casos de IA (1x e for sem atualização); corrigi a contagem de testes (125 no projeto, 26 do lexer); subi a seção em docs/relatorio_analise_lexica.md para o Alexandre montar o PDF.
-Uso de IA: Claude Sonnet 5.5, para revisar e enxugar o texto da seção e gerar o arquivo Markdown. Conferi o conteúdo contra docs/gramatica.md e src/lexer.py.
-Testes realizados: pytest -q: 125 testes aprovados.
-Dificuldades: o texto original passava do espaço do relatório; o trecho da frase dos testes ficou quebrado em uma das edições e precisei refazer.
-Próximos passos: revisar o parser e os testes do Alexandre; gravar a parte do vídeo.
+## Atualização — 27/11/2026
+
+**Responsável:** Manuel
+
+**Etapa:** relatório (seção 2.1 Análise léxica) e revisões.
+
+**O que foi feito:** finalizei a seção 2.1 do relatório com o AFN de Thompson do NUM, a justificativa formal e dois casos de IA (1x e for sem atualização); corrigi a contagem de testes (125 no projeto, 27 do lexer); subi a seção em docs/relatorio_analise_lexica.md para o Alexandre montar o PDF.
+
+**Uso de IA:** Claude Sonnet 5.5, para revisar e enxugar o texto da seção e gerar o arquivo Markdown. Conferi o conteúdo contra docs/gramatica.md e src/lexer.py.
+
+**Testes realizados:** pytest -q: 125 testes aprovados.
+
+**Dificuldades encontradas:** o texto original passava do espaço do relatório; o trecho da frase dos testes ficou quebrado em uma das edições e precisei refazer.
+
+**Próximos passos:** revisar o parser e os testes do Alexandre; gravar a parte do vídeo.
+
+## Atualização — 28/11/2026
+
+**Responsável:** Davi
+
+**Etapa:** revisão das seções do relatório (2.1, 2.2 e 2.3), correções da revisão e fechamento das pendências.
+
+**O que foi feito:** fiz o merge do PR #7 (seções 2.2 e 2.3 do Alexandre) e revisei as seções 2.1 (Manuel) e 2.2/2.3 (Alexandre), rodando pelo compilador cada árvore e cada exemplo citado. As árvores, as mensagens de erro, os métodos do parser e os campos da AST batem com o código. Com o aval do grupo para fechar o projeto, apliquei as correções que a revisão apontou:
+- **Seção 2.2:** acrescentei as árvores sintáticas **concretas** de `while` e `for`, com as três cláusulas do `for` destacadas (o item c pede a árvore sintática, e o texto só trazia a AST); acrescentei o Ex. 1 (válido, aceito) e o rótulo "(sintático)" do Ex. 4 na tabela de rejeição.
+- **Seção 2.3:** acrescentei um diagrama da AST em caixas e setas, com o nome de cada campo nas arestas (o item d pede um diagrama), mantendo o texto indentado da saída do parser.
+- **Seção 2.1:** o erro do `programa_invalido.ml` é hoje na linha 7 (era 3 antes dos comentários no topo do arquivo), e os testes do lexer são 17 válidos + 10 inválidos = 27.
+- **`declaracao_IA.md`:** a seção do Manuel estava duplicada e sem a linha de modelos; reorganizei sem mudar o conteúdo e recoloquei "Claude Sonnet 5.5 e ChatGPT (GPT-6)".
+- **Testes inválidos do lexer e do parser:** o topo dos arquivos passou a listar cada caso com a posição e a mensagem esperada (item f), como já fazia o do interpretador. As mensagens foram geradas executando cada caso.
+- **`gramatica.md`:** as decisões de projeto (`/* */`, comparação não associativa, sem menos unário) deixaram de estar "a confirmar": foram aceitas no diário e estão implementadas e testadas.
+- **`Tasks.md`:** status, commits e contagens atualizados.
+
+**Uso de IA:** Claude Opus 5.5 (Claude Code) para conferir as seções contra o código, desenhar as árvores e o diagrama e aplicar as correções. Conferi o alinhamento do diagrama com um script (cada seta cai numa caixa) e rodei a suíte antes do commit.
+
+**Testes realizados:** `python -m pytest -q`: 125 testes aprovados.
+
+**Dificuldades encontradas:** corrigir arquivos de outros integrantes sem apagar o que cada um escreveu; por isso as mudanças foram só as apontadas na revisão e estão listadas aqui.
+
+**Próximos passos:** Alexandre confirmar a própria seção da `declaracao_IA.md` e montar o PDF; todos trazerem os exemplos de IA para a pergunta de pesquisa; Manuel escrever a fundamentação teórica; gravar o vídeo até 29/11.

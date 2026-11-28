@@ -95,8 +95,74 @@ de avaliação.
 
 ## Árvores sintáticas de `while` e `for`
 
-Árvores na forma abstrata gerada pelo parser. Nelas, os tokens `while`, `for`, `(`, `)`, `;`, `{` e
-`}` da árvore concreta não aparecem, porque o tipo do nó já identifica o comando (seção 2.3).
+Árvore sintática concreta de `while (x > 0) { x = x - 1; }`, seguindo a produção
+`enquanto = "while" "(" expressao ")" bloco` (cadeias de um só filho abreviadas com `─`):
+
+```
+enquanto
+├─ "while"
+├─ "("
+├─ expressao                                   ← condição
+│  └─ comparacao
+│     ├─ soma ─ termo ─ fator: ID x
+│     ├─ op_comp: ">"
+│     └─ soma ─ termo ─ fator: NUM 0
+├─ ")"
+└─ bloco                                       ← corpo
+   ├─ "{"
+   ├─ comando
+   │  ├─ atribuicao
+   │  │  ├─ ID x
+   │  │  ├─ "="
+   │  │  └─ expressao ─ comparacao ─ soma
+   │  │                              ├─ termo ─ fator: ID x
+   │  │                              ├─ "-"
+   │  │                              └─ termo ─ fator: NUM 1
+   │  └─ ";"
+   └─ "}"
+```
+
+Árvore sintática concreta de `for (i = 0; i < 3; i = i + 1) { print(i); }`, seguindo a produção
+`para = "for" "(" atribuicao ";" expressao ";" atribuicao ")" bloco`, com as três cláusulas
+destacadas:
+
+```
+para
+├─ "for"
+├─ "("
+├─ atribuicao                                  ◄══ 1. INICIALIZAÇÃO
+│  ├─ ID i
+│  ├─ "="
+│  └─ expressao ─ comparacao ─ soma ─ termo ─ fator: NUM 0
+├─ ";"
+├─ expressao                                   ◄══ 2. CONDIÇÃO
+│  └─ comparacao
+│     ├─ soma ─ termo ─ fator: ID i
+│     ├─ op_comp: "<"
+│     └─ soma ─ termo ─ fator: NUM 3
+├─ ";"
+├─ atribuicao                                  ◄══ 3. ATUALIZAÇÃO
+│  ├─ ID i
+│  ├─ "="
+│  └─ expressao ─ comparacao ─ soma
+│                                 ├─ termo ─ fator: ID i
+│                                 ├─ "+"
+│                                 └─ termo ─ fator: NUM 1
+├─ ")"
+└─ bloco                                       ← corpo
+   ├─ "{"
+   ├─ comando
+   │  ├─ impressao
+   │  │  ├─ "print"
+   │  │  ├─ "("
+   │  │  ├─ expressao ─ comparacao ─ soma ─ termo ─ fator: ID i
+   │  │  └─ ")"
+   │  └─ ";"
+   └─ "}"
+```
+
+As mesmas árvores na forma abstrata gerada pelo parser. Nelas, os tokens `while`, `for`, `(`, `)`,
+`;`, `{` e `}` da árvore concreta não aparecem, porque o tipo do nó já identifica o comando (seção 2.3).
 
 ```
 while (x > 0) { x = x - 1; }            for (i = 0; i < 3; i = i + 1) { print(i); }
@@ -126,9 +192,10 @@ próximo `_consumir` encontra um token diferente do esperado e lança `ParserErr
 
 | Exemplo do item (a) | Resultado |
 |---|---|
+| Ex. 1: programa com `while`, `for` e `if`/`else` (válido) | Aceito: o parser constrói a AST sem erro (`test_exemplo_1_da_gramatica`) |
 | Ex. 2: `valor = 1x + 2;` (léxico) | Rejeitado antes do parser, pelo lexer: `Erro léxico … número seguido de letra: '1x'` |
 | Ex. 3: `for (i = 0; i < 10) { print(i); }` (laço mal formado) | `Erro sintático na linha 1, coluna 19: esperado ';', encontrado ')'`: depois de `i < 10`, `para()` espera o `;` da cláusula de atualização |
-| Ex. 4: `x = (1 + ;` | `Erro sintático na linha 1, coluna 10: esperado número, 'true', 'false', identificador ou '(', encontrado ';'`: `;` não pertence a FIRST(`fator`) |
+| Ex. 4: `x = (1 + ;` (sintático) | `Erro sintático na linha 1, coluna 10: esperado número, 'true', 'false', identificador ou '(', encontrado ';'`: `;` não pertence a FIRST(`fator`) |
 | Ex. 5: `while (1 + 2) { print(1); }` (semântico) | Aceito pelo parser, porque é sintaticamente correto; rejeitado pelo interpretador (S4, condição não booleana) |
 
 O mesmo erro do Ex. 3 aparece no `exemplos/programa_invalido.ml` (linha 7, coluna 19). Os testes do
@@ -186,6 +253,49 @@ soma = 0;
 for (i = 0; i < 3; i = i + 1) { soma = soma + i; }
 print(soma);
 ```
+
+Diagrama da AST (cada caixa é um nó; o rótulo na aresta é o nome do campo em `src/ast_nodes.py`):
+
+```
+                              ┌──────────┐
+                              │ Programa │
+                              └────┬─────┘
+                                   │ comandos
+           ┌───────────────────────┼──────────────────────────────┐
+           ▼                       ▼                              ▼
+  ┌─────────────────┐          ┌───────┐                      ┌───────┐
+  │ Atribuicao soma │          │  For  │                      │ Print │
+  └────────┬────────┘          └───┬───┘                      └───┬───┘
+           │ expressao             │                              │ expressao
+           ▼                       │                              ▼
+       ┌───────┐                   │                        ┌──────────┐
+       │ Num 0 │                   │                        │ Var soma │
+       └───────┘                   │                        └──────────┘
+        ┌──────────────────┬───────┴──────────┬───────────────────┐
+        │ inicializacao    │ condicao         │ atualizacao       │ corpo
+        ▼                  ▼                  ▼                   ▼
+ ┌──────────────┐     ┌─────────┐      ┌──────────────┐      ┌───────┐
+ │ Atribuicao i │     │ BinOp < │      │ Atribuicao i │      │ Bloco │
+ └──────┬───────┘     └────┬────┘      └──────┬───────┘      └───┬───┘
+        │ expressao   esq  │  dir             │ expressao        │ comandos
+        ▼              ┌───┴───┐              ▼                  ▼
+    ┌───────┐          ▼       ▼         ┌─────────┐    ┌─────────────────┐
+    │ Num 0 │      ┌───────┐┌───────┐    │ BinOp + │    │ Atribuicao soma │
+    └───────┘      │ Var i ││ Num 3 │    └────┬────┘    └────────┬────────┘
+                   └───────┘└───────┘    esq  │  dir             │ expressao
+                                          ┌───┴───┐              ▼
+                                          ▼       ▼         ┌─────────┐
+                                      ┌───────┐┌───────┐    │ BinOp + │
+                                      │ Var i ││ Num 1 │    └────┬────┘
+                                      └───────┘└───────┘    esq  │  dir
+                                                             ┌───┴────┐
+                                                             ▼        ▼
+                                                      ┌──────────┐┌───────┐
+                                                      │ Var soma ││ Var i │
+                                                      └──────────┘└───────┘
+```
+
+A mesma árvore em texto indentado, como sai de `python -m src.parser` (função `formatar`):
 
 ```
 Programa

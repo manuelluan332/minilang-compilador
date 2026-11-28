@@ -31,10 +31,10 @@ Fonte interna: `docs/gramatica.md`, seções 2, 5.1 e 5.2; `src/lexer.py`.
 
 ## Testes e limitações
 
-O lexer tem 16 testes válidos e 10 inválidos, incluindo `@`, `1x` e comentário não fechado. Os testes não substituem a justificativa formal. O lexer é manual, sem flex, e não aceita identificadores acentuados.
+O lexer tem 17 testes válidos e 10 inválidos, incluindo `@`, `1x` e comentário não fechado. Os testes não substituem a justificativa formal. O lexer é manual, sem flex, e não aceita identificadores acentuados.
 
 ## Uso de IA e verificação humana
 
 O Claude Sonnet 5.5 (Anthropic) gerou o rascunho do lexer, dos testes e da documentação; o ChatGPT (GPT-6, OpenAI) apoiou o estudo dos autômatos e a revisão do relatório. Conferi a rejeição de `1x` (`q_num → q_err`) e mantive a regra. Na revisão, Alexandre identificou que `encoding="utf-8"` mantinha o BOM inicial, causando erro léxico. Com apoio do Claude, alterei para `encoding="utf-8-sig"`, que remove o BOM quando presente, e conferi a alteração com `git diff`.
 
-Um caso que exigiu conferência humana foi o exemplo inválido gerado pela IA, com um `for` sem a cláusula de atualização: `for (i = 0; i < 10) {...}`. O lexer reconhece os tokens até EOF, mas o parser rejeita o programa na linha 3, coluna 19, com a mensagem "esperado ';', encontrado ')'". Trata-se de um erro sintático, não léxico. Em 23/11, os 34 testes então existentes passaram; em 27/11, com o trabalho do grupo integrado, a suíte do projeto passou com 125 testes, 26 deles do lexer.
+Um caso que exigiu conferência humana foi o exemplo inválido gerado pela IA, com um `for` sem a cláusula de atualização: `for (i = 0; i < 10) {...}`. O lexer reconhece os tokens até EOF, mas o parser rejeita o programa na linha 7, coluna 19 (linha 3 antes de o arquivo ganhar comentários no topo), com a mensagem "esperado ';', encontrado ')'". Trata-se de um erro sintático, não léxico. Em 23/11, os 34 testes então existentes passaram; em 27/11, com o trabalho do grupo integrado, a suíte do projeto passou com 125 testes, 27 deles do lexer.

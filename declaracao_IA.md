@@ -1,31 +1,28 @@
-### Uso de inteligência artificial na Análise Léxica
+### Uso de inteligência artificial na Análise Léxica (Manuel)
 
-Durante o desenvolvimento do analisador léxico da MiniLang, foi utilizada a ferramenta Claude, da Anthropic, como apoio à geração do código Python e à estruturação das regras de reconhecimento de tokens.
+**Modelos utilizados:** Claude Sonnet 5.5 (Anthropic) e ChatGPT (GPT-6, OpenAI).
 
-Também foi utilizado o ChatGPT, da OpenAI, para estudar os conceitos de expressões regulares, autômatos finitos não determinísticos (AFN), autômatos finitos determinísticos (AFD), construção dos subconjuntos e minimização.
+**Etapas e finalidade:**
 
-O ChatGPT também auxiliou na revisão e organização do texto da seção de Análise Léxica do relatório.
+- **Definição formal e exemplos** (`docs/gramatica.md`: tokens, EBNF, precedência, tabela de
+  transições e os 5 exemplos; `exemplos/*.ml`): o Claude gerou o rascunho inicial, que foi
+  revisado por mim (Manuel).
+- **Lexer e testes** (`src/lexer.py`, `tests/validos/test_lexer_valido.py` e
+  `tests/invalidos/test_lexer_invalido.py`): gerados pelo Claude como apoio à geração do código
+  Python e à estruturação das regras de reconhecimento de tokens; em seguida, executados e
+  conferidos por mim.
+- **Estudo dos conceitos:** o ChatGPT foi usado para estudar expressões regulares, AFN, AFD,
+  construção dos subconjuntos e minimização.
+- **Relatório (seção 2.1):** o ChatGPT auxiliou na revisão e organização do texto, e o Claude
+  Sonnet 5.5 foi usado para revisar e enxugar o texto e gerar o arquivo
+  `docs/relatorio_analise_lexica.md`; o conteúdo foi conferido contra `docs/gramatica.md` e
+  `src/lexer.py`.
 
-A implementação foi submetida a testes automatizados com Pytest. Na execução realizada, os 34 testes disponíveis foram aprovados, abrangendo o Lexer e outras partes do projeto.
-
-O uso dessas ferramentas contribuiu para o desenvolvimento e a compreensão dos conceitos estudados. Entretanto, os resultados dos testes não garantem a ausência de erros em todos os cenários possíveis.
-
-Na definição formal da linguagem (`docs/gramatica.md`: tokens, EBNF, precedência, tabela de
-transições e os 5 exemplos) e nos programas de exemplo (`exemplos/*.ml`), o Claude gerou o
-rascunho inicial. O código do lexer (`src/lexer.py`) e os testes do lexer
-(`tests/validos/test_lexer_valido.py` e `tests/invalidos/test_lexer_invalido.py`) também
-foram gerados pelo Claude e, em seguida, executados e conferidos por mim (Manuel).
-
-
-### Uso de inteligência artificial na Análise Léxica
-
-Na definição formal da linguagem (`docs/gramatica.md`: tokens, EBNF, precedência, tabela de transições e os 5 exemplos) e nos programas de exemplo (`exemplos/*.ml`), o Claude gerou o rascunho inicial. O código do lexer (`src/lexer.py`) e os testes do lexer (`tests/validos/test_lexer_valido.py` e `tests/invalidos/test_lexer_invalido.py`) também foram gerados pelo Claude e, em seguida, executados e conferidos por mim (Manuel).
-
-O Claude Sonnet 5.5 também foi usado para revisar e enxugar o texto da seção 2.1 do relatório e gerar o arquivo `docs/relatorio_analise_lexica.md`; o conteúdo foi conferido contra `docs/gramatica.md` e `src/lexer.py`.
-
-O ChatGPT, da OpenAI, foi usado para estudar expressões regulares, AFN, AFD, construção dos subconjuntos e minimização, e auxiliou na revisão e organização do texto da seção de Análise Léxica do relatório.
-
-A implementação foi submetida a testes automatizados com Pytest. Em 23/11, os 34 testes então disponíveis foram aprovados; em 27/11, com o trabalho do grupo integrado, a suíte do projeto passou com 125 testes, 26 deles do lexer. Os resultados dos testes não garantem a ausência de erros em todos os cenários possíveis.
+**Verificação:** a implementação foi submetida a testes automatizados com Pytest. Em 23/11, os
+34 testes então disponíveis foram aprovados; em 27/11, com o trabalho do grupo integrado, a
+suíte do projeto passou com 125 testes, 27 deles do lexer. O uso dessas ferramentas contribuiu
+para o desenvolvimento e a compreensão dos conceitos estudados; entretanto, os resultados dos
+testes não garantem a ausência de erros em todos os cenários possíveis.
 
 ### Uso de inteligência artificial na Análise Semântica (Davi)
 

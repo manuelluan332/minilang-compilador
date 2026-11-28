@@ -9,7 +9,7 @@ MiniLang é uma linguagem imperativa didática com dois tipos de valor (**inteir
 **booleano**), variáveis criadas por atribuição, `print`, aritmética, comparações,
 `if/else`, `while` e `for`. Um programa é uma sequência de comandos.
 
-Decisões de projeto (a confirmar pelo grupo):
+Decisões de projeto (propostas pelo Manuel, aceitas por Alexandre e Davi no diário de bordo, implementadas no lexer e no parser e cobertas por testes):
 
 | Decisão | Escolha | Motivo |
 |---|---|---|

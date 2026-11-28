@@ -1,7 +1,17 @@
 """Testes do lexer com entradas INVÁLIDAS.
 
-Resultado esperado: tokenizar() lança LexerError, com a mensagem e a
-posição (linha, coluna) indicadas em cada teste.
+Resultado esperado: tokenizar() lança LexerError, no formato
+"Erro léxico na linha L, coluna C: <mensagem>":
+
+  - x = @;                  -> linha 1, coluna 5: caractere inválido '@'
+  - x # y  (e $ % & ? " ' ^ ~ | [ ])  -> caractere inválido '<c>'
+  - valor = 1x + 2;         -> linha 1, coluna 9: número seguido de letra: '1x'
+  - 12abc3                  -> linha 1, coluna 1: número seguido de letra: '12abc3'
+  - x ! y                   -> linha 1, coluna 3: '!' isolado (esperado '!=')
+  - !                       -> linha 1, coluna 1: '!' isolado (esperado '!=')
+  - x = 1; ↵ /* sem fim     -> linha 2, coluna 1: comentário de bloco não fechado
+  - /* abc *   /*   /*/     -> linha 1, coluna 1: comentário de bloco não fechado
+  - z = @; na 3ª linha      -> linha 3, coluna 5: caractere inválido '@'
 """
 
 import pytest
