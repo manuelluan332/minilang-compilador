@@ -32,7 +32,7 @@ Status: ⬜ não iniciado · 🟡 em andamento · 🔍 em revisão · ✅ conclu
 | 5 exemplos comentados (válido + inválido léxico/sintático/semântico) | `docs/gramatica.md` | MA | DA | ✅ | Sim (Claude Sonnet 5.5, análise da documentação) | `0203694` |
 | Programa válido com while e for | `exemplos/programa_valido.ml` | MA | DA | ✅ | Sim (ChatGPT, apoio e revisão) | `c48e250` |
 | Programa inválido com laço mal formado | `exemplos/programa_invalido.ml` | MA | AL | ✅ |	Sim (ChatGPT, apoio e revisão) | `c48e250` |
-| Fechar as decisões em aberto (`/* */`, comparação não associativa, sem menos unário) | `docs/gramatica.md` | **Todos** | — | ✅ (implementadas e testadas; registradas em `gramatica.md`) | Sim (Claude Sonnet 5.5 e ChatGPT, revisão) | `c48e250`, `eb2e406`, a commitar |
+| Fechar as decisões em aberto (`/* */`, comparação não associativa, sem menos unário) | `docs/gramatica.md` | **Todos** | — | ✅ (implementadas e testadas; registradas em `gramatica.md`) | Sim (Claude Sonnet 5.5 e ChatGPT, revisão) | `c48e250`, `eb2e406`, f0d349e |
 
 ### Item b — Lexer (1,0)
 | Tarefa | Arquivo | Responsável | Revisor | Status | IA usada? | Commit |
@@ -40,8 +40,8 @@ Status: ⬜ não iniciado · 🟡 em andamento · 🔍 em revisão · ✅ conclu
 | Implementação do lexer | `src/lexer.py` | MA | AL | ✅ | Sim (Claude Sonnet 5.5,apoio nos teste)|`c48e250` |
 | Tabela de tokens e tabela de transições (seção "Lexer") | `docs/gramatica.md` | MA | AL | ✅ | Sim  (Claude Sonnet 5.5,analise da documentação )| `0203694` |
 | Testes válidos | `tests/validos/test_lexer_valido.py` | MA | DA | ✅ | Sim (Claude Sonnet 5.5, apoio nos testes) | `c48e250` |
-| Testes inválidos (`@`, `1x`, comentário não fechado) | `tests/invalidos/test_lexer_invalido.py` | MA | DA | ✅ (resultado esperado listado no topo do arquivo) | Sim (Claude Sonnet 5.5, apoio nos testes) | `c48e250`, a commitar |
-| Relatório: seção "Análise léxica" (ER → AFN → AFD → lexer) | `docs/relatorio.pdf` | MA | AL | ✅ (texto final em `docs/relatorio_analise_lexica.md`) | Sim (ChatGPT e Claude Sonnet 5.5, apoio na documentação) | `c48e250`, `580a7c2`, `28693d0` |
+| Testes inválidos (`@`, `1x`, comentário não fechado) | `tests/invalidos/test_lexer_invalido.py` | MA | DA | ✅ (resultado esperado listado no topo do arquivo) | Sim (Claude Sonnet 5.5, apoio nos testes) | `c48e250`, f0d349e |
+| Relatório: seção "Análise léxica" (ER → AFN → AFD → lexer) | `docs/relatorio.pdf` | MA | AL | ✅ (texto final em `docs/relatorio_analise_lexica.md`) | Sim (ChatGPT e Claude Sonnet 5.5, apoio na documentação) | `c48e250`, `3a541fd`, `b29d2a0` |
 
 
 ### Item c — Parser descendente recursivo (1,0)
@@ -49,32 +49,32 @@ Status: ⬜ não iniciado · 🟡 em andamento · 🔍 em revisão · ✅ conclu
 |---|---|---|---|---|---|---|
 | Implementação do parser | `src/parser.py` | AL | MA | ✅ | Sim (Claude Opus 5.5, Claude Code, geração do código) | `165eaa6` (PR #5) |
 | Testes válidos (incluindo while e for) | `tests/validos/test_parser_valido.py` | AL | MA | ✅ | Sim (Claude Opus 5.5, Claude Code, geração dos testes) | `165eaa6` |
-| Testes inválidos (incluindo laço mal formado) | `tests/invalidos/test_parser_invalido.py` | AL | MA | ✅ (resultado esperado listado no topo do arquivo) | Sim (Claude Opus 5.5, Claude Code, geração dos testes) | `165eaa6`, a commitar |
-| Relatório: árvores de `1+2*3`, `(1+2)*3`, while e for, mais a justificativa formal | `docs/relatorio_sintatica_e_ast.md` → `relatorio.pdf` | AL | DA | ✅ (revisado por DA em 28/11; árvores concretas de while e for acrescentadas) | Sim (Claude Opus 5.5, Claude Code, redação) | `0dc3e81`, a commitar |
-| Relatório: comparação com outra técnica (LL(1) com tabela / LR) | `docs/relatorio_sintatica_e_ast.md` → `relatorio.pdf` | AL | MA | ✅ | Sim (Claude Opus 5.5, Claude Code, redação) | `0dc3e81` |
+| Testes inválidos (incluindo laço mal formado) | `tests/invalidos/test_parser_invalido.py` | AL | MA | ✅ (resultado esperado listado no topo do arquivo) | Sim (Claude Opus 5.5, Claude Code, geração dos testes) | `165eaa6`, f0d349e |
+| Relatório: árvores de `1+2*3`, `(1+2)*3`, while e for, mais a justificativa formal | `docs/relatorio_sintatica_e_ast.md` → `relatorio.pdf` | AL | DA | ✅ (revisado por DA em 28/11; árvores concretas de while e for acrescentadas) | Sim (Claude Opus 5.5, Claude Code, redação) | `3f1dc12`, f0d349e |
+| Relatório: comparação com outra técnica (LL(1) com tabela / LR) | `docs/relatorio_sintatica_e_ast.md` → `relatorio.pdf` | AL | MA | ✅ | Sim (Claude Opus 5.5, Claude Code, redação) | `3f1dc12` |
 
 ### Item d — AST (1,0)
 | Tarefa | Arquivo | Responsável | Revisor | Status | IA usada? | Commit |
 |---|---|---|---|---|---|---|
 | Classes da AST (incluindo While e For) — **fazer primeiro, porque o interpretador depende delas** | `src/ast_nodes.py` | AL | DA | ✅ | Sim (Claude Opus 5.5, Claude Code, geração do código) | `0ba5ceb` |
 | Testes da AST (`1+2*3`, for com 3 cláusulas) | `tests/validos/test_ast.py` | AL | DA | ✅ | Sim (Claude Opus 5.5, Claude Code, geração dos testes) | `0ba5ceb` |
-| Relatório: diagrama da AST e justificativa árvore concreta × AST | `docs/relatorio_sintatica_e_ast.md` → `relatorio.pdf` | AL | DA | ✅ (revisado por DA em 28/11; diagrama em caixas acrescentado) | Sim (Claude Opus 5.5, Claude Code, redação) | `0dc3e81`, a commitar |
+| Relatório: diagrama da AST e justificativa árvore concreta × AST | `docs/relatorio_sintatica_e_ast.md` → `relatorio.pdf` | AL | DA | ✅ (revisado por DA em 28/11; diagrama em caixas acrescentado) | Sim (Claude Opus 5.5, Claude Code, redação) | `3f1dc12`, f0d349e |
 
 ### Item e — Interpretador (1,0)
 | Tarefa | Arquivo | Responsável | Revisor | Status | IA usada? | Commit |
 |---|---|---|---|---|---|---|
 | Tabela de símbolos (inserção e busca) | `src/interpreter.py` | DA | AL | ✅ | Sim (Claude, Claude Code, apoio no código) | `68c22e0` |
-| Interpretador sobre a AST (incluindo while e for) | `src/interpreter.py` | DA | AL | ✅ | Sim (Claude Opus 5.5, Claude Code, geração do código e dos testes) | `3f80cd1`, `b208ed5` |
+| Interpretador sobre a AST (incluindo while e for) | `src/interpreter.py` | DA | AL | ✅ | Sim (Claude Opus 5.5, Claude Code, geração do código e dos testes) | `3f80cd1`, `531046a` |
 | Testes válidos | `tests/validos/test_interpreter_valido.py` | DA | MA | ✅ | Sim (Claude Opus 5.5, Claude Code, geração do código e dos testes) | `68c22e0`, `3742f56`, `3f80cd1` |
-| Testes inválidos (condição não booleana, variável não definida, inclusive variável de controle de laço) | `tests/invalidos/test_interpreter_invalido.py` | DA | MA | ✅ | Sim (Claude Opus 5.5, Claude Code, geração do código e dos testes) | `68c22e0`, `3742f56`, `3f80cd1`, `b208ed5` |
+| Testes inválidos (condição não booleana, variável não definida, inclusive variável de controle de laço) | `tests/invalidos/test_interpreter_invalido.py` | DA | MA | ✅ | Sim (Claude Opus 5.5, Claude Code, geração do código e dos testes) | `68c22e0`, `3742f56`, `3f80cd1`, `531046a` |
 | Relatório: tabela de símbolos, semântica operacional e justificativa | `docs/relatorio_semantica_e_erros.md` → `relatorio.pdf` | DA | AL | ✅ (texto final em `docs/relatorio_semantica_e_erros.md`; entra no PDF na montagem final) | Sim (Claude Opus 5.5, Claude Code, redação) | `3f80cd1` |
 
 ### Item f — Catálogo de erros (1,0)
 | Tarefa | Arquivo | Responsável | Revisor | Status | IA usada? | Commit |
 |---|---|---|---|---|---|---|
 | Padronizar as mensagens de erro (linha/coluna) nas três fases | `src/*.py` | DA | Todos | ✅ (as três fases no formato "Erro <fase> na linha X, coluna Y:", conferido em 26/11) | Sim (Claude Opus 5.5, Claude Code, geração do código e dos testes) | `3f80cd1`, `165eaa6` |
-| Catálogo: tabela com mensagem, causa e exemplo (≥3 por categoria) | `docs/relatorio_semantica_e_erros.md` → `relatorio.pdf` | DA | MA | ✅ (17 exemplos executados e conferidos em 26/11; entra no PDF na montagem final) | Sim (Claude Opus 5.5, Claude Code, redação) | `3f80cd1`, `b208ed5` |
-| Comentário com o resultado esperado no topo de cada teste inválido | `tests/invalidos/` | Cada dono do arquivo | DA | ✅ (os quatro arquivos listam cada caso e a mensagem esperada) | Sim (Claude Opus 5.5, Claude Code) | `c48e250`, `165eaa6`, `3f80cd1`, a commitar |
+| Catálogo: tabela com mensagem, causa e exemplo (≥3 por categoria) | `docs/relatorio_semantica_e_erros.md` → `relatorio.pdf` | DA | MA | ✅ (17 exemplos executados e conferidos em 26/11; entra no PDF na montagem final) | Sim (Claude Opus 5.5, Claude Code, redação) | `3f80cd1`, `531046a` |
+| Comentário com o resultado esperado no topo de cada teste inválido | `tests/invalidos/` | Cada dono do arquivo | DA | ✅ (os quatro arquivos listam cada caso e a mensagem esperada) | Sim (Claude Opus 5.5, Claude Code) | `c48e250`, `165eaa6`, `3f80cd1`, f0d349e |
 | Justificativa da estratégia de recuperação/diagnóstico | `docs/relatorio_semantica_e_erros.md` → `relatorio.pdf` | DA | AL | ✅ (texto final em `docs/relatorio_semantica_e_erros.md`; entra no PDF na montagem final) | Sim (Claude Opus 5.5, Claude Code, redação) | `3f80cd1` |
 
 ### Item g — Testes, diário e relatório (1,0)
@@ -82,7 +82,7 @@ Status: ⬜ não iniciado · 🟡 em andamento · 🔍 em revisão · ✅ conclu
 |---|---|---|---|---|---|---|
 | Testes de laço: executa 0, 1 e N vezes; for alterando a variável de controle | `tests/validos/test_lacos.py` | DA | AL | ✅ | Sim (Claude Opus 5.5, Claude Code, geração do código e dos testes) | `3f80cd1` |
 | Laço infinito com limite de iterações | `tests/invalidos/test_laco_infinito.py` | DA | MA | ✅ | Sim (Claude Opus 5.5, Claude Code, geração do código e dos testes) | `3f80cd1` |
-| Diário de bordo (cada um registra a própria entrada) | `docs/diario_de_bordo.md` | **Todos** | — | 🟡 (em dia até 28/11; segue até a entrega) | | `fd6ed77`, `c4c0689`, `eb2e406`, `553dd0d`, `3f80cd1`, `acc205f`, `2e4e2cd`, `b208ed5`, `28693d0`, a commitar |
+| Diário de bordo (cada um registra a própria entrada) | `docs/diario_de_bordo.md` | **Todos** | — | 🟡 (em dia até 28/11; segue até a entrega) | | `fd6ed77`, `c4c0689`, `eb2e406`, `553dd0d`, `3f80cd1`, `acc205f`, `2e4e2cd`, `531046a`, `b29d2a0`, f0d349e |
 | Relatório: pergunta de pesquisa + 3 a 4 exemplos de acerto/falha da IA (cada um traz pelo menos 1) | `docs/relatorio.pdf` | **Todos** | — | ⬜ | | |
 | Relatório: fundamentação teórica | `docs/relatorio.pdf` | MA | Todos | ⬜ | | |
 | Montagem final do PDF (2 a 3 páginas na parte de análise) | `docs/relatorio.pdf` | AL | Todos | ⬜ | | |
@@ -143,10 +143,10 @@ Preencher ao concluir cada tarefa. É a evidência de quem fez o quê.
 | 24/11/2026 | DA | Merge dos PRs #1 e #2 e do branch de revisão (conflito no diário resolvido); revisão geral; BOM tratado em `tokenizar` + teste; saída esperada nos `.ml`; README; atualização deste arquivo | `dacbd73`, `ef6281a`, `5f20a59` | Claude Opus 5.5 (Claude Code) — revisão, correções e redação | |
 | 24/11/2026 | DA | Interpretador sobre a AST (S1–S5, limite de iterações), `dividir()` e `formatar_valor()`, testes de laço e de laço infinito, mensagens no formato do lexer, seções do relatório (tabela de símbolos, semântica operacional, catálogo de erros, diagnóstico) e entrada no diário | `3742f56`, `3f80cd1` | Claude Opus 5.5 (Claude Code) — código, testes e redação | |
 | 23–25/11/2026 | AL | Revisão dos itens a e b; integração do parser com o interpretador (`parse`), testes do parser e README (PR #5); diário (PRs #4 e #6) | `165eaa6`, `5534629`, `acc205f`, `2e4e2cd` | Claude Opus 5.5 (Claude Code) — código, testes, revisão e texto | |
-| 26/11/2026 | DA | Merge dos PRs #4, #5 e #6; execução dos 17 exemplos do catálogo pelo compilador completo; mensagens sintáticas completadas (P2, P5) e `ParserError` no catálogo; testes de variável de controle não definida em `while` e `for` (incluindo um ponta a ponta); import direto de `ParserError` no interpretador; atualização deste arquivo e do diário | `99ab7b2`, `2d623ad`, `b5f7e75`, `b208ed5` | Claude Opus 5.5 (Claude Code) — conferência, testes e redação | Agente revisor (Claude Code) |
-| 27/11/2026 | MA | Seção 2.1 do relatório em Markdown; uso de IA na declaração e no diário | `580a7c2`, `28693d0` | Claude Sonnet 5.5 — revisão e redação | DA |
-| 28/11/2026 | AL | Seções 2.2 e 2.3 do relatório (análise sintática e AST) | `0dc3e81` | Claude Opus 5.5 (Claude Code) — redação | DA |
-| 28/11/2026 | DA | Merge do PR #7; revisão das seções 2.1, 2.2 e 2.3; correções: árvores concretas de while e for, diagrama da AST, Ex. 1 e rótulo do Ex. 4 na tabela de rejeição, contagens e linha do erro na seção léxica, declaração de IA do MA sem duplicação, formato da entrada do MA no diário, resultado esperado listado no topo dos testes inválidos do lexer e do parser, decisões da gramática marcadas como fechadas; atualização deste arquivo | `7cdebc7`, a commitar | Claude Opus 5.5 (Claude Code) — revisão, correções e redação | |
+| 26/11/2026 | DA | Merge dos PRs #4, #5 e #6; execução dos 17 exemplos do catálogo pelo compilador completo; mensagens sintáticas completadas (P2, P5) e `ParserError` no catálogo; testes de variável de controle não definida em `while` e `for` (incluindo um ponta a ponta); import direto de `ParserError` no interpretador; atualização deste arquivo e do diário | `99ab7b2`, `2d623ad`, `b5f7e75`, `531046a` | Claude Opus 5.5 (Claude Code) — conferência, testes e redação | Agente revisor (Claude Code) |
+| 27/11/2026 | MA | Seção 2.1 do relatório em Markdown; uso de IA na declaração e no diário | `3a541fd`, `b29d2a0` | Claude Sonnet 5.5 — revisão e redação | DA |
+| 28/11/2026 | AL | Seções 2.2 e 2.3 do relatório (análise sintática e AST) | `3f1dc12` | Claude Opus 5.5 (Claude Code) — redação | DA |
+| 28/11/2026 | DA | Merge do PR #7; revisão das seções 2.1, 2.2 e 2.3; correções: árvores concretas de while e for, diagrama da AST, Ex. 1 e rótulo do Ex. 4 na tabela de rejeição, contagens e linha do erro na seção léxica, declaração de IA do MA sem duplicação, formato da entrada do MA no diário, resultado esperado listado no topo dos testes inválidos do lexer e do parser, decisões da gramática marcadas como fechadas; atualização deste arquivo | `f5149f0`, f0d349e | Claude Opus 5.5 (Claude Code) — revisão, correções e redação | |
 | | | | | | |
 
 ## Resumo por integrante
