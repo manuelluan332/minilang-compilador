@@ -118,7 +118,7 @@ enunciado encontraram todos os erros acima.
 
 ---
 
-## 2. Fundamentação teórica
+# 2. Fundamentação teórica
 
 Esta seção liga cada decisão do projeto ao conteúdo da disciplina, indicando como o conceito foi
 aplicado ou por que foi descartado.

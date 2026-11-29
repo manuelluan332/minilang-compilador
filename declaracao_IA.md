@@ -8,21 +8,26 @@
 - **Definição formal e exemplos** (`docs/gramatica.md`: tokens, EBNF, precedência, tabela de
   transições e os 5 exemplos; `exemplos/*.ml`): o Claude gerou o rascunho inicial, que foi
   revisado por mim (Manuel).
+
 - **Lexer e testes** (`src/lexer.py`, `tests/validos/test_lexer_valido.py` e
   `tests/invalidos/test_lexer_invalido.py`): gerados pelo Claude como apoio à geração do código
   Python e à estruturação das regras de reconhecimento de tokens; em seguida, executados e
   conferidos por mim.
+
 - **Estudo dos conceitos:** o ChatGPT foi usado para estudar expressões regulares, AFN, AFD,
   construção dos subconjuntos e minimização.
+
 - **Relatório (seção 2.1):** o ChatGPT auxiliou na revisão e organização do texto, e o Claude
   Sonnet 5.5 foi usado para revisar e enxugar o texto e gerar o arquivo
   `docs/relatorio_analise_lexica.md`; o conteúdo foi conferido contra `docs/gramatica.md` e
   `src/lexer.py`.
  
- - **Vídeo e estudo:** o Claude Sonnet 5.5 foi usado para montar o roteiro de falas e o modelo de
-  slides do vídeo, e para explicações de estudo para a arguição. A fundamentação teórica e os
-  exemplos da pergunta de pesquisa do relatório foram redigidos pelo Davi com o Claude Opus 5.5;
-  conferi o Exemplo 1 (BOM) e não revisei a seção de fundamentação.
+
+  - **Vídeo, estudo e fundamentação:** o Claude Sonnet 5.5 foi usado para montar o roteiro de falas
+  e o modelo de slides do vídeo, para explicações de estudo para a arguição e para reescrever em
+  linguagem mais simples a seção 2 (fundamentação teórica) do
+  `docs/relatorio_pesquisa_e_fundamentacao.md`, a partir do rascunho do Davi (Claude Opus 5.5).
+  Li a seção reescrita e conferi o Exemplo 1 (BOM) por mim.
   
 **Verificação:** a implementação foi submetida a testes automatizados com Pytest. Em 23/11, os
 34 testes então disponíveis foram aprovados; em 27/11, com o trabalho do grupo integrado, a
