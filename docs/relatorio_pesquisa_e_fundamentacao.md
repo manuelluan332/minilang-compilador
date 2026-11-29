@@ -24,7 +24,7 @@ execução (Windows) e a coerência entre arquivos que mudavam ao longo do proje
 o erro só foi encontrado por um humano comparando o resultado com o enunciado ou executando o
 código, nunca pela própria IA. Os quatro exemplos abaixo mostram esse padrão.
 
-### Exemplo 1 — Falha: o BOM do Windows virava erro léxico (lexer) [conferir: Manuel]
+### Exemplo 1 — Falha: o BOM do Windows virava erro léxico (lexer) 
 
 O lexer gerado pelo Claude abria o arquivo com `encoding="utf-8"`. Em arquivos `.ml` salvos por
 editores do Windows, o texto começa com o caractere invisível U+FEFF (BOM), que essa codificação

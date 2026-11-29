@@ -323,3 +323,20 @@ GitHub. A demo imprime a saída esperada para `programa_valido.ml` e o erro da l
 para `programa_invalido.ml`.
 
 **Próximos passos:** montar o `relatorio.pdf` com as seções do grupo e gravar o meu trecho do vídeo.
+
+
+## Atualização — 28/11/2026
+
+**Responsável:** Manuel
+
+**Etapa:** conferência do exemplo do BOM, roteiro e slides do vídeo, e registro de IA.
+
+**O que foi feito:** conferi o Exemplo 1 (BOM no lexer) da pergunta de pesquisa e retirei a marca de conferência; corrigi a referência do erro do `programa_invalido.ml` (linha 7); preparei o roteiro de falas e o modelo de slides do vídeo. A fundamentação teórica (seção 2 do `relatorio_pesquisa_e_fundamentacao.md`) foi escrita pelo Davi e ainda não foi revisada por mim.
+
+**Uso de IA:** Claude Sonnet 5.5, para montar o roteiro de falas e o modelo de slides, e para explicações de estudo para a arguição. O texto do relatório e da fundamentação não foi escrito por esta ferramenta.
+
+**Testes realizados:** `python -m pytest -q`: 125 testes aprovados.
+
+**Dificuldades encontradas:** o tempo curto antes do prazo do vídeo e a sincronização do repositório local com a `main`.
+
+**Próximos passos:** gravar a minha parte do vídeo, postar o link no Teams e estudar para a arguição.
