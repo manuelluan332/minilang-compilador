@@ -43,16 +43,37 @@ revisados antes de cada commit.
 
 ### Uso de inteligência artificial na Análise Sintática (Alexandre)
 
-<!-- Transcrito da entrada de 22/11 do diário de bordo. Alexandre: conferir e completar. -->
+**Ferramenta/modelo:** Claude Opus 5.5 (Anthropic), via Claude Code, de 22 a 28/11/2026.
 
-**Ferramenta/modelo:** Claude Opus 5.5 (Anthropic), via Claude Code.
+**Etapas e finalidade de uso em cada uma:**
 
-**Etapas em que foi usada:** classes da AST (`src/ast_nodes.py`) e seus testes, parser
-descendente recursivo (`src/parser.py`) e seus testes, conferência do trabalho contra o
-enunciado e redação da entrada no diário de bordo.
+| Etapa | Finalidade |
+|---|---|
+| Classes da AST (`src/ast_nodes.py`) e testes (`tests/validos/test_ast.py`) | Geração do código e dos testes a partir da EBNF de `docs/gramatica.md` |
+| Parser descendente recursivo (`src/parser.py`) e testes (`tests/validos/test_parser_valido.py`, `tests/invalidos/test_parser_invalido.py`) | Geração do código, com um método por produção da EBNF, e dos testes válidos e inválidos |
+| Integração do parser com o interpretador | Criação da função `parse(tokens)`, usada pelo `python -m src.interpreter`, e ajuste do teste do `programa_invalido.ml` |
+| `README.md` | Inclusão dos comandos de execução do parser e do interpretador |
+| Revisão dos itens a e b | Apoio na conferência da gramática, do lexer e da seção léxica do relatório, executando o lexer em cada caso descrito |
+| Seções 2.2 e 2.3 do relatório (`docs/relatorio_sintatica_e_ast.md`) | Apoio na redação e geração das árvores e das mensagens de erro com o próprio parser |
+| Verificação do projeto | Conferência do repositório contra o enunciado e execução dos testes num clone limpo do GitHub |
+| Diário de bordo e `docs/Tasks.md` | Apoio na redação dos registros; conteúdo conferido por mim |
 
-**Finalidade:** geração de código e testes e revisão da documentação.
+**O que foi meu:** o código partiu da EBNF definida pelo grupo; conferi o resultado contra o
+enunciado, pedi a verificação linha a linha do texto do relatório contra o código e revisei cada
+alteração antes de enviá-la por pull request. O código gerado foi executado e testado antes de cada
+commit (125 testes aprovados), e os textos foram lidos e ajustados antes do registro.
 
-**O que foi aceito, reescrito ou descartado:** o código e o texto foram revisados antes do
-registro. Foram corrigidos três erros da IA: os campos do `for` não seguiam os nomes do
-item (d), o README não declarava a ferramenta de IA e o teste da AST dependia do parser.
+**O que foi aceito, reescrito ou descartado:**
+- **Aceito:** a estrutura do parser, com um método por produção, e os testes de precedência e
+  associatividade (`1 + 2 * 3`, `(1 + 2) * 3`, `a - b - c`), que confirmaram a tabela da gramática.
+- **Reescrito:**
+  - os campos do `For` usavam `inicio` e `passo` e passaram a `inicializacao` e `atualizacao`,
+    como pede o item (d): a IA tinha seguido só a gramática, sem a especificação da AST;
+  - o teste da AST dependia do parser e foi separado, porque a AST não depende do parser (o
+    parser é que depende dela);
+  - o teste do `programa_invalido.ml` fixava o erro na linha 3 e foi ajustado para a linha 7: o
+    lexer calcula linha e coluna sobre o texto inteiro, comentários incluídos;
+  - no texto do relatório, um trecho de código diferente do real, ASTs chamadas só de "árvores
+    sintáticas" e uma afirmação sem demonstração foram corrigidos depois da verificação contra o código.
+- **Descartado:** a versão do README gerada pela IA, substituída pela versão do grupo, que já
+  cobria requisitos, execução e estrutura; dela ficaram só os comandos do parser e do interpretador.
