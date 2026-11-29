@@ -102,6 +102,9 @@ Status: ⬜ não iniciado · 🟡 em andamento · 🔍 em revisão · ✅ conclu
 | README: como executar, integrantes, ferramenta de IA | `README.md` | AL | ✅ (comandos do parser e do interpretador em `5534629`, PR #5; falta só o link do vídeo, se não for `docs/apresentacao.mp4`) |
 | Declaração de IA: ferramenta/modelo, etapas e finalidade | `declaracao_IA.md` | **Todos** (cada um declara o próprio uso) | 🟡 (MA e DA feitos; seção do MA reorganizada em 28/11; falta AL confirmar a sua e apagar o comentário) |
 | Dependências (pytest) | `requirements.txt` | MA | ✅ `b37aad9` |
+| Postar o link do repositório no Teams (obs. 9: só quem posta recebe nota) | — | **Todos** (cada um posta o seu) | ⬜ |
+| Definir quem escreve a resposta à pergunta de pesquisa (síntese dos exemplos de IA de cada um) | `docs/relatorio.pdf` | **Todos** | ⬜ |
+| Confirmar com a professora se o limite de 2 a 3 páginas vale para o relatório inteiro | `docs/relatorio.pdf` | **Todos** | ⬜ |
 
 ---
 
