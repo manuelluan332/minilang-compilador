@@ -291,3 +291,35 @@ revisar as seções c e d quando ficarem prontas (sou o revisor); gravar a demo 
 **Dificuldades encontradas:** corrigir arquivos de outros integrantes sem apagar o que cada um escreveu; por isso as mudanças foram só as apontadas na revisão e estão listadas aqui.
 
 **Próximos passos:** Alexandre confirmar a própria seção da `declaracao_IA.md` e montar o PDF; todos trazerem os exemplos de IA para a pergunta de pesquisa; Manuel escrever a fundamentação teórica; gravar o vídeo até 29/11.
+
+## Atualização — 28/11/2026
+
+**Responsável:** Alexandre
+
+**Etapa:** seções do relatório sobre análise sintática e AST (itens c e d) e verificação do projeto.
+
+**O que foi feito:** escrevi as seções 2.2 (análise sintática) e 2.3 (AST) do relatório em
+`docs/relatorio_sintatica_e_ast.md` (commit `3f1dc12`, PR #7), no mesmo formato das seções léxica
+e semântica, para a montagem do PDF. A seção 2.2 traz a técnica adotada (descendente recursivo) e
+as condições que tornam a gramática LL(1), a justificativa de precedência e associatividade, as
+árvores concreta e abstrata de `1 + 2 * 3` e `(1 + 2) * 3`, as árvores de `while` e `for` com as
+três cláusulas destacadas, a rejeição das entradas inválidas do item (a) e a comparação com LL(1)
+com tabela e LR. A seção 2.3 traz os nós da AST, o diagrama de um programa com laço e a
+justificativa árvore concreta × AST. Com apoio da IA, verifiquei o projeto como a professora vai
+recebê-lo: um clone limpo do GitHub, com ambiente novo e só o `requirements.txt`, roda os testes e
+a demo, e os cinco exemplos da gramática e as mensagens do catálogo de erros conferem com a
+execução real.
+
+**Uso de IA:** Claude Opus 5.5, via Claude Code, como apoio na redação das seções, na geração das
+árvores e das mensagens de erro com o próprio parser e na verificação do projeto. Revisei o texto e
+pedi uma segunda verificação, linha a linha, contra o código, que levou a três correções: o trecho
+de `soma()` foi trocado pelo código exato; as árvores de `while` e `for` passaram a ser
+identificadas como ASTs; e uma afirmação sem demonstração ("dois programas com significados
+diferentes geram ASTs diferentes") foi trocada por um argumento sustentado pelos exemplos de
+`1 + 2 * 3` e `(1 + 2) * 3`.
+
+**Testes realizados:** `python -m pytest -q`: 125 testes aprovados, também num clone limpo do
+GitHub. A demo imprime a saída esperada para `programa_valido.ml` e o erro da linha 7, coluna 19,
+para `programa_invalido.ml`.
+
+**Próximos passos:** montar o `relatorio.pdf` com as seções do grupo e gravar o meu trecho do vídeo.
