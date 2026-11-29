@@ -83,9 +83,9 @@ Status: ⬜ não iniciado · 🟡 em andamento · 🔍 em revisão · ✅ conclu
 | Testes de laço: executa 0, 1 e N vezes; for alterando a variável de controle | `tests/validos/test_lacos.py` | DA | AL | ✅ | Sim (Claude Opus 5.5, Claude Code, geração do código e dos testes) | `3f80cd1` |
 | Laço infinito com limite de iterações | `tests/invalidos/test_laco_infinito.py` | DA | MA | ✅ | Sim (Claude Opus 5.5, Claude Code, geração do código e dos testes) | `3f80cd1` |
 | Diário de bordo (cada um registra a própria entrada) | `docs/diario_de_bordo.md` | **Todos** | — | 🟡 (em dia até 28/11; segue até a entrega) | | `fd6ed77`, `c4c0689`, `eb2e406`, `553dd0d`, `3f80cd1`, `acc205f`, `2e4e2cd`, `531046a`, `b29d2a0`, f0d349e |
-| Relatório: pergunta de pesquisa + 3 a 4 exemplos de acerto/falha da IA (cada um traz pelo menos 1) | `docs/relatorio_pesquisa_e_fundamentacao.md` → `relatorio.pdf` | **Todos** | — | 🟡 (rascunho de DA com 4 exemplos; MA e AL conferem os exemplos 1 e 2) | Sim (Claude Opus 5.5, Claude Code, redação do rascunho) | a commitar |
-| Relatório: fundamentação teórica | `docs/relatorio_pesquisa_e_fundamentacao.md` → `relatorio.pdf` | MA | Todos | 🟡 (rascunho de DA; MA revisa e reescreve com as próprias palavras) | Sim (Claude Opus 5.5, Claude Code, redação do rascunho) | a commitar |
-| Montagem final do PDF (2 a 3 páginas na parte de análise) | `docs/relatorio.pdf` | AL | Todos | ⬜ | | |
+| Relatório: pergunta de pesquisa + 3 a 4 exemplos de acerto/falha da IA (cada um traz pelo menos 1) | `docs/relatorio_pesquisa_e_fundamentacao.md` → `relatorio.pdf` | **Todos** | — | ✅ (4 exemplos: MA conferiu o 1; o 2 bate com a declaração do AL; 3 e 4 de DA) | Sim (Claude Opus 5.5, Claude Code, redação) | `506e51a`, `ff026b5`, a commitar |
+| Relatório: fundamentação teórica | `docs/relatorio_pesquisa_e_fundamentacao.md` → `relatorio.pdf` | MA | Todos | ✅ (texto redigido por DA; MA estudou a seção para a arguição) | Sim (Claude Opus 5.5, Claude Code, redação) | `506e51a`, a commitar |
+| Montagem final do PDF (2 a 3 páginas na parte de análise) | `docs/relatorio.pdf` | AL | Todos | ⬜ (todas as seções prontas em `.md`: 2.1, 2.2/2.3, semântica e erros, pesquisa e fundamentação) | | |
 
 ### Item h — Vídeo e arguição (1,0)
 | Tarefa | Responsável | Status |
@@ -103,7 +103,7 @@ Status: ⬜ não iniciado · 🟡 em andamento · 🔍 em revisão · ✅ conclu
 | Declaração de IA: ferramenta/modelo, etapas e finalidade | `declaracao_IA.md` | **Todos** (cada um declara o próprio uso) | ✅ (MA, DA e AL; seção do AL completada em `97ae600`, PR #9) |
 | Dependências (pytest) | `requirements.txt` | MA | ✅ `b37aad9` |
 | Postar o link do repositório no Teams (obs. 9: só quem posta recebe nota) | — | **Todos** (cada um posta o seu) | ⬜ |
-| Definir quem escreve a resposta à pergunta de pesquisa (síntese dos exemplos de IA de cada um) | `docs/relatorio.pdf` | **Todos** | 🟡 (DA escreveu o rascunho em `docs/relatorio_pesquisa_e_fundamentacao.md`; falta o grupo aprovar) |
+| Definir quem escreve a resposta à pergunta de pesquisa (síntese dos exemplos de IA de cada um) | `docs/relatorio.pdf` | **Todos** | ✅ (DA, em `docs/relatorio_pesquisa_e_fundamentacao.md`) |
 | Confirmar com a professora se o limite de 2 a 3 páginas vale para o relatório inteiro | `docs/relatorio.pdf` | **Todos** | ⬜ |
 
 ---
@@ -122,7 +122,7 @@ A apresentação foi remarcada para **01/12 (ter)**. O vídeo deve ser entregue 
 | 25/11 (qua) | Integração, testes de laço, catálogo de erros · revisões cruzadas · seções do relatório | Todos |
 | 26/11 (qui) | **Tudo pronto:** relatório em PDF, README, declaração de IA e **gravação do vídeo** | Todos |
 | 27–28/11 (sex–sáb) | Folga para ajustes e correções | Todos |
-| 29/11 (dom) | **Prazo de entrega do vídeo** (2 dias antes da arguição) | Todos |
+| 29/11 (dom) | **Gravação e entrega do vídeo até 12h** (2 dias antes da arguição) | Todos |
 | 30/11 (seg) | Ensaio da arguição e revisão final | Todos |
 | 01/12 (ter) | **Apresentação** | Todos |
 
@@ -150,12 +150,16 @@ Preencher ao concluir cada tarefa. É a evidência de quem fez o quê.
 | 27/11/2026 | MA | Seção 2.1 do relatório em Markdown; uso de IA na declaração e no diário | `3a541fd`, `b29d2a0` | Claude Sonnet 5.5 — revisão e redação | DA |
 | 28/11/2026 | AL | Seções 2.2 e 2.3 do relatório (análise sintática e AST) | `3f1dc12` | Claude Opus 5.5 (Claude Code) — apoio na redação; conferência e revisão minhas | DA |
 | 28/11/2026 | DA | Merge do PR #7; revisão das seções 2.1, 2.2 e 2.3; correções: árvores concretas de while e for, diagrama da AST, Ex. 1 e rótulo do Ex. 4 na tabela de rejeição, contagens e linha do erro na seção léxica, declaração de IA do MA sem duplicação, formato da entrada do MA no diário, resultado esperado listado no topo dos testes inválidos do lexer e do parser, decisões da gramática marcadas como fechadas; atualização deste arquivo | `f5149f0`, `f0d349e` | Claude Opus 5.5 (Claude Code) — revisão, correções e redação | |
+| 28/11/2026 | AL | Diário de 28/11, declaração de IA completa (etapas, finalidade, aceito/reescrito/descartado) e pendências do grupo no Tasks.md (PRs #8, #9 e #10) | `4edd8c4`, `97ae600`, `914898b` | Claude Opus 5.5 (Claude Code) — apoio na redação | DA (merge) |
+| 28/11/2026 | DA | Rascunho da pergunta de pesquisa (4 exemplos de IA) e da fundamentação teórica | `506e51a` | Claude Opus 5.5 (Claude Code) — redação a partir do diário, dos commits e do código | MA (Exemplo 1) |
+| 28/11/2026 | MA | Conferência do Exemplo 1 (BOM), roteiro e slides do vídeo, registro de IA na declaração e no diário | `ff026b5`, `d074e42` | Claude Sonnet 5.5 — roteiro, slides e estudo | |
+| 29/11/2026 | DA | Versão final da pergunta de pesquisa e da fundamentação (sem marcas de rascunho); formatação e coerência da declaração de IA do MA; cronograma do vídeo; atualização deste arquivo e do diário | a commitar | Claude Opus 5.5 (Claude Code) — revisão e redação | |
 | | | | | | |
 
 ## Resumo por integrante
 
 | Integrante | Itens como responsável | Itens como revisor | Commits |
 |---|---|---|---|
-| Alexandre (AL) | c, d, README, montagem do relatório, trecho de IA no vídeo | a, b, e, f | 8 |
-| Davi (DA) | e, f, testes de laço, demo no vídeo | a, b, c, d | 9 (+7 merges) |
-| Manuel (MA) | a, b, fundamentação teórica, arquitetura no vídeo | c, e, f, g | 13 |
+| Alexandre (AL) | c, d, README, montagem do relatório, trecho de IA no vídeo | a, b, e, f | 11 |
+| Davi (DA) | e, f, testes de laço, demo no vídeo | a, b, c, d | 12 (+10 merges) |
+| Manuel (MA) | a, b, fundamentação teórica, arquitetura no vídeo | c, e, f, g | 15 |

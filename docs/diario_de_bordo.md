@@ -340,3 +340,29 @@ para `programa_invalido.ml`.
 **Dificuldades encontradas:** o tempo curto antes do prazo do vídeo e a sincronização do repositório local com a `main`.
 
 **Próximos passos:** gravar a minha parte do vídeo, postar o link no Teams e estudar para a arguição.
+
+## Atualização — 29/11/2026
+
+**Responsável:** Davi
+
+**Etapa:** fechamento do relatório (pergunta de pesquisa e fundamentação) e organização da entrega.
+
+**O que foi feito:** finalizei o `docs/relatorio_pesquisa_e_fundamentacao.md`: tirei as marcas de
+rascunho e de conferência, porque o Manuel conferiu o Exemplo 1 (BOM), o Exemplo 2 (campos do `For`)
+bate com o que o Alexandre registrou na própria declaração de IA, e os Exemplos 3 e 4 são meus;
+também voltei o título da seção 2 ao nível certo (`##`). Na `declaracao_IA.md`, acertei a formatação
+da seção do Manuel e deixei coerente com o repositório e com o diário dele: o commit de 28/11 com a
+fundamentação "reescrita" só mudou o título, então o texto da seção 2 que está no repositório é o que
+eu redigi, e o Manuel usou o Claude Sonnet 5.5 para estudá-lo. No `Tasks.md`, registrei as
+contribuições de 28/11 de cada um, as contagens de commits e o prazo do vídeo (hoje, até 12h).
+
+**Uso de IA:** Claude Opus 5.5 (Claude Code) para conferir o que mudou no repositório e aplicar os
+ajustes. Conferi o diff antes do commit.
+
+**Testes realizados:** `python -m pytest -q`: 125 testes aprovados.
+
+**Dificuldades encontradas:** a diferença entre o que a mensagem de um commit dizia e o que ele
+realmente alterou; só apareceu comparando o diff.
+
+**Próximos passos:** gravar a demo do vídeo até 12h; Alexandre montar o `relatorio.pdf`; postar o
+link no Teams; ensaiar a arguição.

@@ -1,10 +1,4 @@
-# Pergunta de pesquisa e fundamentação teórica — RASCUNHO
-
-> **Rascunho para o grupo revisar** (redigido por Davi com o Claude Opus 5.5 via Claude Code, em
-> 28/11, a partir do diário de bordo, dos commits e do código). Cada exemplo de IA tem um
-> responsável, que deve conferir o texto, corrigir o que não aconteceu como descrito e completar
-> com as próprias palavras. Os trechos marcados com **[conferir: X]** dependem dessa confirmação.
-> Depois da revisão, este texto entra no `relatorio.pdf` e esta nota sai.
+# Pergunta de pesquisa e fundamentação teórica
 
 ---
 
@@ -24,7 +18,7 @@ execução (Windows) e a coerência entre arquivos que mudavam ao longo do proje
 o erro só foi encontrado por um humano comparando o resultado com o enunciado ou executando o
 código, nunca pela própria IA. Os quatro exemplos abaixo mostram esse padrão.
 
-### Exemplo 1 — Falha: o BOM do Windows virava erro léxico (lexer) 
+### Exemplo 1 — Falha: o BOM do Windows virava erro léxico (lexer)
 
 O lexer gerado pelo Claude abria o arquivo com `encoding="utf-8"`. Em arquivos `.ml` salvos por
 editores do Windows, o texto começa com o caractere invisível U+FEFF (BOM), que essa codificação
@@ -44,7 +38,7 @@ pertence a Σ, então o AFD vai corretamente de `q0` para `q_err`. O lexer estav
 ao autômato; o erro era de **entrada**: o BOM é metadado de codificação, e não parte do programa,
 e por isso deve ser removido antes da análise léxica.
 
-### Exemplo 2 — Falha: campos do `For` fora da especificação (AST) [conferir: Alexandre]
+### Exemplo 2 — Falha: campos do `For` fora da especificação (AST)
 
 A primeira versão de `src/ast_nodes.py` gerada pelo Claude Opus 5.5 nomeava os campos do nó `For`
 como `inicio` e `passo`. O código funcionava, mas o item (d) do enunciado pede explicitamente os
@@ -56,7 +50,7 @@ corresponder a uma parte da produção `para = "for" "(" atribuicao ";" expressa
 bloco` com papel semântico próprio. A IA seguiu apenas a gramática do repositório e não a
 especificação completa, que estava fora do contexto que recebeu.
 
-### Exemplo 3 — Acerto: `1 == true` em Python (interpretador) [conferir: Davi]
+### Exemplo 3 — Acerto: `1 == true` em Python (interpretador)
 
 Ao gerar a verificação de tipos, a IA apontou que, em Python, `bool` é subclasse de `int`:
 `isinstance(True, int)` é verdadeiro e `1 == True` também. Uma verificação ingênua com
@@ -78,7 +72,7 @@ O caso é coberto por `test_igualdade_entre_tipos_diferentes` e `test_soma_de_in
 não pode herdar a semântica da linguagem de implementação (Python). O sistema de tipos é parte da
 definição da linguagem, e o interpretador deve impô-lo explicitamente.
 
-### Exemplo 4 — Falha: lacuna nos testes gerados (interpretador) [conferir: Davi]
+### Exemplo 4 — Falha: lacuna nos testes gerados (interpretador)
 
 Os testes do interpretador gerados em 24/11 cobriam condição não booleana em `if`, `while` e `for`
 e variável não definida em expressões comuns, mas **não** o caso que o item (e) pede
@@ -118,7 +112,7 @@ enunciado encontraram todos os erros acima.
 
 ---
 
-# 2. Fundamentação teórica
+## 2. Fundamentação teórica
 
 Esta seção liga cada decisão do projeto ao conteúdo da disciplina, indicando como o conceito foi
 aplicado ou por que foi descartado.
