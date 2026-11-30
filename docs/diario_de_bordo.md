@@ -366,3 +366,30 @@ realmente alterou; só apareceu comparando o diff.
 
 **Próximos passos:** gravar a demo do vídeo até 12h; Alexandre montar o `relatorio.pdf`; postar o
 link no Teams; ensaiar a arguição.
+
+## Atualização — 29/11/2026
+
+**Responsável:** Alexandre
+
+**Etapa:** montagem do relatório final, gravação e edição do vídeo e declaração de IA.
+
+**O que foi feito:** montei o `docs/relatorio.pdf` (3 páginas), juntando as seções 2.1 a 2.5, a
+pergunta de pesquisa e a fundamentação teórica, e conferi o resultado contra o código: as contagens
+de testes de cada arquivo, os 13 exemplos do catálogo de erros, as ASTs da Figura 1 e os commits
+citados na pergunta de pesquisa conferem com a execução e com o histórico. Conferi também o roteiro
+de falas do vídeo contra o código e apontei dois dados desatualizados na fala da demo: a última
+linha da saída do `programa_valido.ml` é 10, e o erro do `programa_invalido.ml` está na linha 7,
+coluna 19. Gravei a minha parte do vídeo (parser e AST, e o trecho de IA) e editei as gravações do
+grupo num único vídeo (`docs/apresentacao.mp4`, 4 min 43 s). O PDF e o vídeo
+entraram na `main` em `02a7128`. Na noite de 28/11, depois da entrada anterior, reescrevi a minha
+seção da `declaracao_IA.md` com as etapas e a finalidade de uso em cada uma (PR #9) e registrei no
+`Tasks.md` as pendências do grupo (PR #10); hoje, completei a declaração com a montagem do relatório.
+
+**Uso de IA:** Claude Opus 5.5 no chat do Claude, como apoio na junção das seções do relatório em um
+único documento; Claude Opus 5.5 via Claude Code, para conferir o relatório final e o roteiro contra
+o código e como apoio na redação deste registro. Revisei o PDF e os textos antes da entrega.
+
+**Testes realizados:** `python -m pytest -q`: 125 testes aprovados; cada exemplo do catálogo de
+erros foi executado e confere com a tabela do relatório.
+
+**Próximos passos:** postar o link do repositório no Teams e ensaiar a arguição.

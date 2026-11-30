@@ -48,7 +48,8 @@ revisados antes de cada commit.
 
 ### Uso de inteligência artificial na Análise Sintática (Alexandre)
 
-**Ferramenta/modelo:** Claude Opus 5.5 (Anthropic), via Claude Code, de 22 a 28/11/2026.
+**Ferramenta/modelo:** Claude Opus 5.5 (Anthropic), via Claude Code, de 22 a 29/11/2026, e
+via chat do Claude na montagem do relatório final, em 29/11/2026.
 
 **Etapas e finalidade de uso em cada uma:**
 
@@ -62,6 +63,8 @@ revisados antes de cada commit.
 | Seções 2.2 e 2.3 do relatório (`docs/relatorio_sintatica_e_ast.md`) | Apoio na redação e geração das árvores e das mensagens de erro com o próprio parser |
 | Verificação do projeto | Conferência do repositório contra o enunciado e execução dos testes num clone limpo do GitHub |
 | Diário de bordo e `docs/Tasks.md` | Apoio na redação dos registros; conteúdo conferido por mim |
+| Montagem do relatório final (`docs/relatorio.pdf`), no chat do Claude | Apoio na junção das seções em um único documento |
+| Conferência do relatório final e do roteiro do vídeo, no Claude Code | Conferência dos dados citados (contagens de testes, mensagens de erro, commits) e das falas contra o código |
 
 **O que foi meu:** o código partiu da EBNF definida pelo grupo; conferi o resultado contra o
 enunciado, pedi a verificação linha a linha do texto do relatório contra o código e revisei cada

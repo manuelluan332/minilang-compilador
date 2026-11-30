@@ -85,21 +85,21 @@ Status: ⬜ não iniciado · 🟡 em andamento · 🔍 em revisão · ✅ conclu
 | Diário de bordo (cada um registra a própria entrada) | `docs/diario_de_bordo.md` | **Todos** | — | 🟡 (em dia até 28/11; segue até a entrega) | | `fd6ed77`, `c4c0689`, `eb2e406`, `553dd0d`, `3f80cd1`, `acc205f`, `2e4e2cd`, `531046a`, `b29d2a0`, f0d349e |
 | Relatório: pergunta de pesquisa + 3 a 4 exemplos de acerto/falha da IA (cada um traz pelo menos 1) | `docs/relatorio_pesquisa_e_fundamentacao.md` → `relatorio.pdf` | **Todos** | — | ✅ (4 exemplos: MA conferiu o 1; o 2 bate com a declaração do AL; 3 e 4 de DA) | Sim (Claude Opus 5.5, Claude Code, redação) | `506e51a`, `ff026b5`, a commitar |
 | Relatório: fundamentação teórica | `docs/relatorio_pesquisa_e_fundamentacao.md` → `relatorio.pdf` | MA | Todos | ✅ (texto redigido por DA; MA estudou a seção para a arguição) | Sim (Claude Opus 5.5, Claude Code, redação) | `506e51a`, a commitar |
-| Montagem final do PDF (2 a 3 páginas na parte de análise) | `docs/relatorio.pdf` | AL | Todos | ⬜ (todas as seções prontas em `.md`: 2.1, 2.2/2.3, semântica e erros, pesquisa e fundamentação) | | |
+| Montagem final do PDF (2 a 3 páginas na parte de análise) | `docs/relatorio.pdf` | AL | Todos | ✅ (3 páginas: seções 1 a 4, conferidas contra o código em 29/11) | Sim (Claude Opus 5.5: chat do Claude, junção das seções; Claude Code, conferência contra o código) | `02a7128` |
 
 ### Item h — Vídeo e arguição (1,0)
 | Tarefa | Responsável | Status |
 |---|---|---|
 | Visão geral da arquitetura (fases e dependências) | MA | ⬜ |
 | Demo sem cortes: `programa_valido.ml` e `programa_invalido.ml` | DA | ⬜ |
-| Trecho gerado por IA (aceito, reescrito ou descartado) e o conceito teórico envolvido | AL | ⬜ |
-| Gravação/edição e entrega em `docs/apresentacao.mp4` ou link no README | **Todos** (todos falam e aparecem) | ⬜ |
+| Trecho gerado por IA (aceito, reescrito ou descartado) e o conceito teórico envolvido | AL | ✅ (gravado; `docs/apresentacao.mp4`, `02a7128`) |
+| Gravação/edição e entrega em `docs/apresentacao.mp4` ou link no README | **Todos** (todos falam e aparecem) | ✅ (edição das gravações num único vídeo: AL; `docs/apresentacao.mp4`, 4 min 43 s, `02a7128`) |
 | Ensaio da arguição: cada um explica o módulo que **revisou** | **Todos** | ⬜ |
 
 ### Itens gerais
 | Tarefa | Arquivo | Responsável | Status |
 |---|---|---|---|
-| README: como executar, integrantes, ferramenta de IA | `README.md` | AL | ✅ (comandos do parser e do interpretador em `5534629`, PR #5; falta só o link do vídeo, se não for `docs/apresentacao.mp4`) |
+| README: como executar, integrantes, ferramenta de IA | `README.md` | AL | ✅ (comandos do parser e do interpretador em `5534629`, PR #5; o vídeo está em `docs/apresentacao.mp4`, então não precisa de link) |
 | Declaração de IA: ferramenta/modelo, etapas e finalidade | `declaracao_IA.md` | **Todos** (cada um declara o próprio uso) | ✅ (MA, DA e AL; seção do AL completada em `97ae600`, PR #9) |
 | Dependências (pytest) | `requirements.txt` | MA | ✅ `b37aad9` |
 | Postar o link do repositório no Teams (obs. 9: só quem posta recebe nota) | — | **Todos** (cada um posta o seu) | ⬜ |
@@ -154,12 +154,13 @@ Preencher ao concluir cada tarefa. É a evidência de quem fez o quê.
 | 28/11/2026 | DA | Rascunho da pergunta de pesquisa (4 exemplos de IA) e da fundamentação teórica | `506e51a` | Claude Opus 5.5 (Claude Code) — redação a partir do diário, dos commits e do código | MA (Exemplo 1) |
 | 28/11/2026 | MA | Conferência do Exemplo 1 (BOM), roteiro e slides do vídeo, registro de IA na declaração e no diário | `ff026b5`, `d074e42` | Claude Sonnet 5.5 — roteiro, slides e estudo | |
 | 29/11/2026 | DA | Versão final da pergunta de pesquisa e da fundamentação (sem marcas de rascunho); formatação e coerência da declaração de IA do MA; cronograma do vídeo; atualização deste arquivo e do diário | a commitar | Claude Opus 5.5 (Claude Code) — revisão e redação | |
+| 29/11/2026 | AL | Montagem do relatório final em PDF (3 páginas) e conferência contra o código; gravação da minha parte do vídeo e edição das gravações num único vídeo; diário e declaração de IA | `02a7128`, a commitar | Claude Opus 5.5 (chat do Claude) — junção das seções; Claude Opus 5.5 (Claude Code) — conferência e apoio na redação | |
 | | | | | | |
 
 ## Resumo por integrante
 
 | Integrante | Itens como responsável | Itens como revisor | Commits |
 |---|---|---|---|
-| Alexandre (AL) | c, d, README, montagem do relatório, trecho de IA no vídeo | a, b, e, f | 11 |
+| Alexandre (AL) | c, d, README, montagem do relatório, trecho de IA no vídeo | a, b, e, f | 12 |
 | Davi (DA) | e, f, testes de laço, demo no vídeo | a, b, c, d | 12 (+10 merges) |
 | Manuel (MA) | a, b, fundamentação teórica, arquitetura no vídeo | c, e, f, g | 15 |
