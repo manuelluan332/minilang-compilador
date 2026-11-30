@@ -51,6 +51,7 @@ esperada num comentário no topo, e `programa_invalido.ml` traz o erro esperado.
 | `tests/validos/`, `tests/invalidos/` | Testes de entradas válidas e inválidas, por fase |
 | `docs/gramatica.md` | Definição formal: alfabeto, tokens, EBNF, precedência, restrições semânticas e AFD |
 | `docs/relatorio.pdf` | Relatório |
+| `docs/apresentacao.mp4` | Vídeo da apresentação (5 min) |
 | `docs/diario_de_bordo.md` | Diário de bordo do grupo |
 | `docs/Tasks.md` | Divisão de tarefas, cronograma e registro de contribuições |
 | `declaracao_IA.md` | Declaração de uso de inteligência artificial |
